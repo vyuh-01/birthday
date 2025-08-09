@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dad</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+    body {
+        overflow: hidden;
+    }
+    .slide {
+        position: absolute;
+        width: 100%;
+        height: 100vh;
+        top: 0;
+        left: 100%;
+        transition: left 0.8s ease-in-out;
+    }
+    .active {
+        left: 0;
+    }
+    /* Slide 1 - Video & Balloons */
+    #slide1 {
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+    #slide1 video {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 50px;
+        animation: floatUp 6s infinite ease-in;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+    }
+    /* Slide 2 - Images & Text */
+    #slide2 {
+        background: linear-gradient(to right, #fddde6, #fff5d7);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        text-align: center;
+    }
+    .content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .content img {
+        width: 100%;
+        border-radius: 15px;
+    }
+    .btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #ff4081;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    /* Slide 3 - Gift Reveal */
+    #slide3 {
+        background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+    }
+    #gift {
+        width: 150px;
+        cursor: pointer;
+    }
+    #hiddenPhoto {
+        display: none;
+        margin-top: 20px;
+        width: 200px;
+        border-radius: 12px;
+    }
+    h1 {
+        margin-bottom: 15px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+    <video autoplay muted playsinline id="bgVideo">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+    <!-- Balloons -->
+    <img src="image.jpg" class="balloon" style="left: 20%;" />
+    <img src="image.jpg" class="balloon" style="left: 50%; animation-delay: 1s;" />
+    <img src="image.jpg" class="balloon" style="left: 80%; animation-delay: 2s;" />
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+    <div class="content">
+        <img src="photo1.jpg" alt="Memory 1">
+        <p>Dear Dad, you’ve been my hero, my guide, and my best friend. On this special day, I want to celebrate you and all that you’ve done for me.</p>
+        <button class="btn" onclick="nextSlide()">Next</button>
+    </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+    <h1>🎉 Happy Birthday Daddy 🎉</h1>
+    <p>You are my greatest inspiration. Wishing you a year filled with love, health, and happiness!</p>
+    <img src="giftbox.gif" id="gift" alt="Gift">
+    <img src="dadphoto.jpg" id="hiddenPhoto" alt="Dad Photo">
+    <h2 id="hiddenText" style="display:none; margin-top:10px;">Happy Birthday Daddy ❤️</h2>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (i === index) slide.classList.add('active');
+        });
+    }
+
+    // Auto move from Slide 1 to Slide 2 after video ends
+    const video = document.getElementById('bgVideo');
+    video.onended = function() {
+        currentSlide = 1;
+        showSlide(currentSlide);
+    };
+
+    function nextSlide() {
+        currentSlide++;
+        showSlide(currentSlide);
+    }
+
+    // Gift Reveal
+    document.getElementById('gift').addEventListener('click', function() {
+        document.getElementById('hiddenPhoto').style.display = 'block';
+        document.getElementById('hiddenText').style.display = 'block';
+    });
+</script>
+</body>
+</html>
